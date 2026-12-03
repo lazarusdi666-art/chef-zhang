@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#090707" />
+  <title>Шеф Чжан — Ресторан китайской кухни во Владивостоке | Меню и доставка</title>
+  <meta name="description" content="Официальное меню и доставка ресторана традиционной китайской кухни «Шеф Чжан» (также ищут как «Шеф Джан») во Владивостоке, Океанский проспект, 20а. Гобаожоу, камчатский краб, морепродукты и сеты с быстрой заявкой в WhatsApp." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-bg__glow ambient-bg__glow--crimson"></div>
+    <div class="ambient-bg__glow ambient-bg__glow--jade"></div>
+  </div>
+
+  <!-- Верхняя панель навигации -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Шеф Чжан — на главную">
+        <span class="brand__chop" aria-hidden="true">张</span>
+        <span class="brand__text">
+          <span class="brand__name">Шеф Чжан</span>
+          <span class="brand__sub">Океанский пр., 20а</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Разделы сайта">
+        <a href="#menu" class="header-nav__link">Меню</a>
+        <a href="#seafood-spotlight" class="header-nav__link">Морепродукты и сеты</a>
+        <a href="#contacts" class="header-nav__link">Контакты и 2ГИС</a>
+        <a href="#legal" class="header-nav__link">Реквизиты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79143353888" class="header-phone" aria-label="Позвонить в доставку">
+          <svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.9V19.9A2 2 0 0 1 19.8 21.9A19.8 19.8 0 0 1 2.1 4.2A2 2 0 0 1 4.1 2H7.1A2 2 0 0 1 9.1 3.7C9.3 4.8 9.6 5.9 10 6.9A2 2 0 0 1 9.5 9L8.2 10.3A16 16 0 0 0 13.7 15.8L15 14.5A2 2 0 0 1 17.1 14C18.1 14.4 19.2 14.7 20.3 14.9A2 2 0 0 1 22 16.9Z" />
+          </svg>
+          <span>+7 (914) 335-38-88</span>
+        </a>
+        <span id="restaurant-status" class="status-pill">С 11:00</span>
+        <button id="header-cart-btn" type="button" class="header-cart-btn" aria-label="Открыть корзину">
+          <svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 4L14.5 11.5" />
+            <path d="M11 3.5L16.8 11.5" />
+            <path d="M4.5 12.5H19.5C18.8 17.4 15.8 20 12 20C8.2 20 5.2 17.4 4.5 12.5Z" />
+          </svg>
+          <span class="header-cart-btn__label">Корзина</span>
+          <span id="header-cart-count" class="header-cart-btn__badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Имперский Hero с драконом из Google Flow (16:9 на ПК / 9:16 на смартфоне) -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-stage">
+          <picture class="hero-stage__backdrop" aria-hidden="true">
+            <source media="(max-width: 640px)" srcset="assets/images/theme/hero-dragon-mobile.webp" />
+            <img src="assets/images/theme/hero-dragon-desktop.webp" alt="" class="hero-stage__img" loading="eager" />
+          </picture>
+          <div class="hero-stage__vignette" aria-hidden="true"></div>
+          <canvas id="dragon-aura" class="hero-stage__canvas" aria-hidden="true"></canvas>
+
+          <div class="hero-stage__inner">
+            <div class="hero-content">
+              <div class="hero-seal">
+                <span class="hero-seal__stamp" aria-hidden="true">本店招牌</span>
+                <span>Традиционная кухня Китая и Японского моря</span>
+              </div>
+
+              <h1 class="hero-title">
+                «Шеф Чжан» — вкус Поднебесной во Владивостоке
+              </h1>
+
+              <p class="hero-lead">
+                125 блюд в актуальном меню: фирменный Гобаожоу четырёх вкусов, живой камчатский краб, гребешки и наборы на компанию. Выбирайте позиции — заявка сразу уходит администратору в WhatsApp.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#menu" class="btn-primary">Выбрать блюда (125)</a>
+                <a data-wa-direct href="https://wa.me/79143353888" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                  <svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5C21 16.2 17 20 12 20C10.5 20 9 19.6 7.8 19L3 20.5L4.4 16C3.5 14.7 3 13.2 3 11.5C3 6.8 7 3 12 3C17 3 21 6.8 21 11.5Z" />
+                  </svg>
+                  <span>WhatsApp</span>
+                </a>
+                <a data-2gis-link href="https://2gis.ru/vladivostok" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                  <svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21S6 14.5 6 10A6 6 0 1 1 18 10C18 14.5 12 21 12 21Z" />
+                    <circle cx="12" cy="10" r="2.2" />
+                  </svg>
+                  <span>2ГИС</span>
+                </a>
+              </div>
+
+              <!-- Лунные ворота (воок-медальон) и кликабельные хиты -->
+              <div class="hero-hits-strip">
+                <button type="button" class="hero-hit-pill" data-open-dish="1">
+                  <span class="hero-hit-pill__thumb-wrap">
+                    <img src="assets/images/dishes/001.webp" alt="Фирменный набор Гобаожоу" class="hero-hit-pill__img" loading="eager" />
+                  </span>
+                  <span class="hero-hit-pill__meta">
+                    <span class="hero-hit-pill__tag">№1 • Хит зала</span>
+                    <strong class="hero-hit-pill__name">Набор Гобаожоу</strong>
+                    <span class="hero-hit-pill__price">1 180 ₽ · 600 г</span>
+                  </span>
+                </button>
+
+                <button type="button" class="hero-hit-pill" data-open-dish="97">
+                  <span class="hero-hit-pill__thumb-wrap">
+                    <img src="assets/images/hero/king-crab.webp" alt="Камчатский краб парной" class="hero-hit-pill__img" loading="eager" />
+                  </span>
+                  <span class="hero-hit-pill__meta">
+                    <span class="hero-hit-pill__tag">№97 • Морепродукты</span>
+                    <strong class="hero-hit-pill__name">Камчатский краб</strong>
+                    <span class="hero-hit-pill__price">2 500 ₽ / кг</span>
+                  </span>
+                </button>
+
+                <button type="button" class="hero-hit-pill hero-hit-pill--wok" data-open-dish="21">
+                  <span class="hero-hit-pill__thumb-wrap">
+                    <img src="assets/images/hero/wok-fire.webp" alt="Горячие блюда на огне вока" class="hero-hit-pill__img" loading="eager" />
+                  </span>
+                  <span class="hero-hit-pill__meta">
+                    <span class="hero-hit-pill__tag">№21 • Горячее</span>
+                    <strong class="hero-hit-pill__name">Рыба «Белка»</strong>
+                    <span class="hero-hit-pill__price">1 380 ₽ · 400 г</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Разделитель в виде азиатской рамы и облаков -->
+    <div class="dragon-divider" aria-hidden="true">
+      <div class="container dragon-divider__line">
+        <span class="dragon-divider__emblem">龙 • 菜单</span>
+      </div>
+    </div>
+
+    <!-- Липкая панель фильтров и категорий меню -->
+    <section id="menu" class="menu-section">
+      <div class="sticky-controls">
+        <div class="container">
+          <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Категории меню"></div>
+
+          <div class="toolbar-row">
+            <div class="search-box">
+              <svg class="search-box__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20L16.2 16.2" />
+              </svg>
+              <input
+                id="menu-search"
+                type="search"
+                class="search-box__input"
+                placeholder="Поиск: гобаожоу, краб, том-ям или номер..."
+                maxlength="80"
+                autocomplete="off"
+              />
+              <button id="search-clear" type="button" class="search-box__clear" aria-label="Очистить поиск">✕</button>
+            </div>
+
+            <div class="chip-row" aria-label="Быстрые фильтры">
+              <button type="button" class="filter-chip" data-filter-chip="hit">Хиты зала</button>
+              <button type="button" class="filter-chip" data-filter-chip="spicy">Острое</button>
+              <button type="button" class="filter-chip" data-filter-chip="veg">Без мяса</button>
+            </div>
+          </div>
+
+          <div class="menu-meta-bar">
+            <span id="menu-counter" class="menu-counter">Загружаем меню...</span>
+            <span class="menu-hint">Нажмите на блюдо для описания и добавления</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div id="menu-grid" class="menu-grid"></div>
+
+        <div id="menu-empty" class="menu-empty is-hidden">
+          <p class="menu-empty__title">По вашему запросу блюда не найдены</p>
+          <p class="menu-empty__sub">Попробуйте изменить ключевое слово или сбросить фильтры категорий.</p>
+          <button id="reset-filters-btn" type="button" class="btn-primary">Показать всё меню</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Спецблок морепродуктов на нефритово-золотом шёлке из Flow + Сеты -->
+    <section id="seafood-spotlight" class="spotlight-section">
+      <div class="container spotlight-grid">
+        <div class="spotlight-card spotlight-card--jade">
+          <img src="assets/images/theme/jade-silk-waves.webp" alt="" class="spotlight-card__bg" loading="lazy" aria-hidden="true" />
+          <div class="spotlight-card__veil" aria-hidden="true"></div>
+          <div class="spotlight-card__content">
+            <span class="spotlight-card__zh">以海为鲜 • ЖИВЫЕ МОРЕПРОДУКТЫ</span>
+            <h2 class="spotlight-card__title">Морепродукты Японского моря</h2>
+            <p class="spotlight-card__text">
+              Морской гребешок (№101–103) и устрицы (№104–106) подаются большими и маленькими, заказ от 2 штук. Живой камчатский краб парной (№97) рассчитывается по фактическому весу (2 500 ₽/кг).
+            </p>
+            <button type="button" class="btn-ghost" data-open-dish="102">Смотреть гребешки №102</button>
+          </div>
+        </div>
+
+        <div class="spotlight-card spotlight-card--crimson">
+          <div class="spotlight-card__content">
+            <span class="spotlight-card__zh">打包 • ГОТОВЫЕ СЕТЫ НА КОМПАНИЮ</span>
+            <h2 class="spotlight-card__title">Сеты доставки «Шеф Чжан»</h2>
+            <p class="spotlight-card__text">
+              Сбалансированные наборы на 2–5 персон: «Домашний» и «Китайский» (по 1 880 ₽ за 4 блюда), «Аппетитный» и «Пекин» (по 2 480 ₽ за 6 блюд) с быстрым заказом в WhatsApp.
+            </p>
+            <button type="button" class="btn-ghost" data-open-dish="125">Открыть сет «Пекин» №125</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты из 2ГИС и Юридическая информация РФ -->
+    <section id="contacts" class="contacts-section">
+      <div class="container contacts-grid">
+        <div class="contacts-card asian-frame">
+          <div class="section-eyebrow">Контакты и самовывоз • 2ГИС</div>
+          <h2 class="section-title">Ресторан «Шеф Чжан»</h2>
+          <p class="contacts-card__addr">
+            <strong>Адрес:</strong> г. Владивосток, Океанский проспект, 20а <span class="muted-inline">(рядом с ТЦ «Изумруд»)</span>
+          </p>
+
+          <div class="contacts-list">
+            <div class="contact-row">
+              <span class="contact-row__lbl">Доставка и WhatsApp-заказы</span>
+              <a href="tel:+79143353888" class="contact-row__val">+7 (914) 335-38-88</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__lbl">Служба доставки (линия 2)</span>
+              <a href="tel:+79147166999" class="contact-row__val">+7 (914) 716-69-99</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__lbl">Электронная почта</span>
+              <a href="mailto:reu.dv2025@mail.ru" class="contact-row__val">reu.dv2025@mail.ru</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__lbl">Часы работы</span>
+              <span class="contact-row__val">Пн–Чт, Вс: 11:00–24:00 • Пт–Сб: 11:00–01:00</span>
+            </div>
+          </div>
+
+          <div class="contacts-actions">
+            <a data-wa-direct href="https://wa.me/79143353888" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              Написать в WhatsApp
+            </a>
+            <a data-2gis-link href="https://2gis.ru/vladivostok" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+              Карточка в 2ГИС
+            </a>
+          </div>
+        </div>
+
+        <div class="contacts-card asian-frame" id="legal">
+          <div class="section-eyebrow">Соответствие законодательству РФ</div>
+          <h2 class="section-title">Юридическая информация</h2>
+          <p class="legal-summary">
+            Деятельность ведётся в соответствии с Законом РФ «О защите прав потребителей» № 2300-1, Постановлением Правительства РФ № 1515 и Федеральным законом № 152-ФЗ «О персональных данных».
+          </p>
+
+          <ul class="requisites-list">
+            <li><strong>Исполнитель:</strong> ИП Чжан Ольга Николаевна</li>
+            <li><strong>ИНН:</strong> 143518958903</li>
+            <li><strong>ОГРНИП:</strong> 320144700023330</li>
+            <li><strong>Адрес оказания услуг:</strong> 690091, г. Владивосток, Океанский проспект, 20а</li>
+          </ul>
+
+          <div class="legal-links-grid">
+            <button type="button" class="legal-link-btn" data-legal-doc="privacy">
+              Политика ПДн (152-ФЗ)
+            </button>
+            <button type="button" class="legal-link-btn" data-legal-doc="consent">
+              Согласие на обработку ПДн
+            </button>
+            <button type="button" class="legal-link-btn" data-legal-doc="offer">
+              Публичная оферта и доставка
+            </button>
+            <button type="button" class="legal-link-btn" data-legal-doc="requisites">
+              Реквизиты для потребителей
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <!-- Неперекрывающее уведомление о localStorage (152-ФЗ РФ) -->
+      <div id="storage-notice" class="storage-notice-bar is-hidden" role="region" aria-label="Уведомление о локальном хранилище">
+        <span>Локальное хранилище браузера (localStorage) используется только для вашей корзины — без сторонних трекеров, зарубежных шрифтов и рекламных cookie.</span>
+        <button id="storage-notice-close" type="button" class="storage-notice-bar__btn">Понятно</button>
+      </div>
+
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>© 2026 «Шеф Чжан» (ИП Чжан Ольга Николаевна)</strong>
+          <span>ИНН 143518958903 • ОГРНИП 320144700023330 • г. Владивосток, Океанский пр-т, 20а</span>
+          <span class="footer-phones">
+            Заказ по телефону (резервный канал):
+            <a href="tel:+79143353888" class="footer-phone-link">+7 (914) 335-38-88</a> •
+            <a href="tel:+79147166999" class="footer-phone-link">+7 (914) 716-69-99</a>
+          </span>
+        </div>
+        <div class="footer-note">
+          <span>Цены указаны в рублях (₽). Изображения блюд соответствуют меню и могут обновляться рестораном.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальные окна (Bottom Sheet на 9:16) -->
+  <div id="modal-backdrop" class="modal-backdrop is-hidden" aria-hidden="true"></div>
+  <div id="dish-modal" class="modal-dialog is-hidden" role="dialog" aria-modal="true" aria-label="Описание блюда"></div>
+  <div id="legal-modal" class="modal-dialog modal-dialog--legal is-hidden" role="dialog" aria-modal="true" aria-label="Правовая информация"></div>
+
+  <!-- Шторка корзины -->
+  <div id="cart-backdrop" class="cart-backdrop is-hidden" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Корзина заказа">
+    <div class="sheet-handle sheet-handle--drawer" aria-hidden="true"></div>
+    <div class="cart-drawer__head">
+      <div>
+        <span class="cart-drawer__eyebrow">Ваш заказ</span>
+        <h2 class="cart-drawer__title">Корзина «Шеф Чжан»</h2>
+      </div>
+      <button id="cart-close-btn" type="button" class="modal-close" aria-label="Закрыть корзину">✕</button>
+    </div>
+
+    <div class="cart-drawer__body">
+      <div id="cart-empty" class="cart-empty">
+        <svg class="cart-empty__svg" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 4L14.5 11.5" />
+          <path d="M11 3.5L16.8 11.5" />
+          <path d="M4.5 12.5H19.5C18.8 17.4 15.8 20 12 20C8.2 20 5.2 17.4 4.5 12.5Z" />
+        </svg>
+        <p class="cart-empty__title">Корзина пока пуста</p>
+        <p class="cart-empty__sub">Нажмите на любое блюдо в меню, чтобы открыть описание и добавить в заказ.</p>
+      </div>
+
+      <div id="cart-items" class="cart-items"></div>
+
+      <div id="cart-checkout-wrap" class="cart-checkout is-hidden">
+        <div id="cart-weighted-note" class="weighted-alert is-hidden">
+          В заказе есть весовой камчатский краб (2 500 ₽/кг). Окончательную сумму администратор подтвердит после взвешивания.
+        </div>
+
+        <div class="cart-summary-row">
+          <span>Итого по меню</span>
+          <strong id="cart-total-price" class="cart-summary-row__total">0 ₽</strong>
+        </div>
+
+        <form id="order-form" class="order-form" novalidate>
+          <div class="mode-switch" role="group" aria-label="Способ получения заказа">
+            <button type="button" class="mode-switch__btn is-active" data-order-mode="delivery">
+              Доставка
+            </button>
+            <button type="button" class="mode-switch__btn" data-order-mode="pickup">
+              Самовывоз
+            </button>
+          </div>
+
+          <div id="pickup-info-box" class="pickup-info is-hidden">
+            Самовывоз по адресу: <strong>г. Владивосток, Океанский проспект, 20а</strong>.
+          </div>
+
+          <label class="form-field">
+            <span class="form-field__label">Ваше имя *</span>
+            <input id="field-name" type="text" class="form-field__input" placeholder="Например: Алексей" maxlength="80" autocomplete="name" required />
+          </label>
+
+          <label class="form-field">
+            <span class="form-field__label">Мобильный телефон *</span>
+            <input id="field-phone" type="tel" class="form-field__input" placeholder="+7 (914) 000-00-00" maxlength="20" autocomplete="tel" required />
+          </label>
+
+          <label id="address-field-group" class="form-field">
+            <span class="form-field__label">Адрес доставки во Владивостоке *</span>
+            <input id="field-address" type="text" class="form-field__input" placeholder="Улица, дом, подъезд, этаж, квартира" maxlength="220" autocomplete="street-address" />
+          </label>
+
+          <label class="form-field">
+            <span class="form-field__label">Комментарий к заказу</span>
+            <textarea id="field-comment" class="form-field__input form-field__textarea" placeholder="Количество персон, домофон, пожелания по остроте" maxlength="300" rows="2"></textarea>
+          </label>
+
+          <label class="consent-check">
+            <input id="field-consent" type="checkbox" class="consent-check__box" />
+            <span class="consent-check__text">
+              Даю <button type="button" class="inline-link" data-legal-doc="consent">согласие на обработку персональных данных</button> в соответствии с <button type="button" class="inline-link" data-legal-doc="privacy">Политикой (152-ФЗ РФ)</button> и принимаю условия <button type="button" class="inline-link" data-legal-doc="offer">оферты</button>.
+            </span>
+          </label>
+
+          <div id="order-errors" class="order-errors is-hidden" role="alert"></div>
+
+          <button id="order-submit-btn" type="submit" class="btn-primary btn-primary--full btn-primary--whatsapp">
+            Заказать — отправить в WhatsApp
+          </button>
+
+          <p class="order-form__footnote">
+            Заявка сформируется автоматически и откроет чат WhatsApp администратора (<a href="tel:+79143353888" class="inline-link">+7 914 335-38-88</a>). Если мессенджер недоступен — позвоните по этому номеру.
+          </p>
+        </form>
+      </div>
+
+      <!-- Экран подтверждения созданной заявки -->
+      <div id="order-success-box" class="order-success is-hidden">
+        <div class="order-success__stamp">已接单 • Заявка сформирована ✓</div>
+        <h3 id="order-success-id" class="order-success__id">Заявка</h3>
+        <p class="order-success__hint">
+          Мы открыли WhatsApp с готовым текстом заявки для администратора. Если окно не открылось автоматически, нажмите кнопку ниже или скопируйте текст.
+        </p>
+        <pre id="order-success-text" class="order-success__preview"></pre>
+        <div class="order-success__actions">
+          <a id="order-reopen-wa" href="https://wa.me/79143353888" target="_blank" rel="noopener noreferrer" class="btn-primary btn-primary--full btn-primary--whatsapp">
+            Открыть WhatsApp администратора
+          </a>
+          <button id="order-copy-btn" type="button" class="btn-ghost btn-primary--full">
+            Скопировать текст заявки
+          </button>
+          <button id="order-new-btn" type="button" class="legal-link-btn">
+            Очистить корзину и оформить новый заказ
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Плавающий азиатский док-виджет с китайским фонариком -->
+  <div id="floating-widget" class="floating-widget">
+    <div id="concierge-menu" class="concierge-menu" aria-label="Быстрые контакты">
+      <div class="concierge-menu__head">
+        <span class="concierge-menu__dot"></span>
+        <strong>Администратор «Шеф Чжан»</strong>
+      </div>
+      <a data-wa-direct href="https://wa.me/79143353888" target="_blank" rel="noopener noreferrer" class="concierge-menu__item">
+        Написать в WhatsApp
+      </a>
+      <a href="tel:+79143353888" class="concierge-menu__item">
+        Позвонить: +7 (914) 335-38-88
+      </a>
+      <a data-2gis-link href="https://2gis.ru/vladivostok" target="_blank" rel="noopener noreferrer" class="concierge-menu__item">
+        Океанский пр-т, 20а (2ГИС)
+      </a>
+    </div>
+
+    <div class="floating-dock">
+      <button id="concierge-toggle-btn" type="button" class="dock-concierge-btn" aria-expanded="false" aria-label="Быстрая связь с рестораном">
+        <svg class="lantern-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2V4" />
+          <path d="M8.5 4.5H15.5" />
+          <ellipse cx="12" cy="11.5" rx="6.5" ry="6" />
+          <path d="M12 5.5V17.5" />
+          <path d="M8.5 18H15.5" />
+          <path d="M10 18.5V21" />
+          <path d="M12 18.5V22" />
+          <path d="M14 18.5V21" />
+        </svg>
+        <span class="dock-concierge-btn__label">Связь</span>
+      </button>
+
+      <button id="widget-cart-btn" type="button" class="dock-cart-btn" aria-label="Открыть корзину заказа">
+        <span id="widget-count" class="dock-cart-btn__count">0</span>
+        <span id="widget-total" class="dock-cart-btn__total">Корзина</span>
+        <span class="dock-cart-btn__arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

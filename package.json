@@ -1,0 +1,12 @@
+{
+  "name": "chef-zhang-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Официальный сайт-витрина и заказ доставки ресторана китайской кухни «Шеф Чжан» (Владивосток)",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "test": "node tests/verify.mjs",
+    "audit:sec": "node tests/verify.mjs --security-only"
+  }
+}
