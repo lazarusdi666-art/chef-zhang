@@ -865,12 +865,7 @@ body.is-modal-open {
   height: 100%;
   object-fit: cover;
   display: block;
-  opacity: 0;
-  transition: transform 0.45s var(--spring), opacity 0.3s ease;
-}
-
-.dish-card__img.is-loaded {
-  opacity: 1;
+  transition: transform 0.3s var(--spring);
 }
 
 .dish-card:hover .dish-card__img {
@@ -2127,7 +2122,7 @@ body.is-modal-open {
 
 /* Тактильный импульс и полёт иконки */
 .is-tactile-pop {
-  animation: tactilePop 0.28s var(--spring);
+  animation: tactilePop 0.16s var(--spring);
 }
 
 @keyframes tactilePop {
@@ -2148,7 +2143,7 @@ body.is-modal-open {
   place-items: center;
   box-shadow: 0 6px 18px rgba(229, 184, 92, 0.45);
   pointer-events: none;
-  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.56s ease;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
 }
 
 .toast-banner {

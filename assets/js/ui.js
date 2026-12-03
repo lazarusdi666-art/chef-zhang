@@ -65,7 +65,7 @@ export function animateFlyToWidget(sourceEl, widgetEl) {
 
   setTimeout(() => {
     orb.remove();
-  }, 620);
+  }, 300);
 }
 
 /**
@@ -105,6 +105,9 @@ export function createDishImage(dish, className = 'dish-card__img', eager = fals
   });
 
   frame.appendChild(img);
+  if (img.complete && img.naturalWidth > 0) {
+    img.classList.add('is-loaded');
+  }
   return frame;
 }
 
@@ -127,6 +130,19 @@ export function createSpiceBadges(spicy) {
     },
     ...icons
   );
+}
+
+/**
+ * Обновляет текст и состояние кнопки быстрого добавления без перерисовки карточки.
+ */
+export function updateDishCardButton(btn, dish, qtyInCart) {
+  btn.classList.toggle('is-in-cart', qtyInCart > 0);
+  btn.textContent =
+    qtyInCart > 0
+      ? `В корзине (${qtyInCart}${dish.isWeighted ? ' кг' : ''}) +`
+      : dish.variants
+      ? 'Выбрать'
+      : '+ В корзину';
 }
 
 /**
@@ -156,19 +172,13 @@ export function createDishCard(dish, qtyInCart, { onOpen, onQuickAdd }) {
     badges.appendChild(el('span', { className: 'badge badge--rule', text: 'на вес' }));
   }
 
-  const quickBtn = el(
-    'button',
-    {
-      type: 'button',
-      className: qtyInCart > 0 ? 'btn-quick-add is-in-cart' : 'btn-quick-add',
-      'aria-label': `Добавить ${dish.name} в корзину`,
-    },
-    qtyInCart > 0
-      ? `В корзине (${qtyInCart}${dish.isWeighted ? ' кг' : ''}) +`
-      : dish.variants
-      ? 'Выбрать'
-      : '+ В корзину'
-  );
+  const quickBtn = el('button', {
+    type: 'button',
+    className: 'btn-quick-add',
+    dataset: { quickDishId: String(dish.id) },
+    'aria-label': `Добавить ${dish.name} в корзину`,
+  });
+  updateDishCardButton(quickBtn, dish, qtyInCart);
 
   quickBtn.addEventListener('click', (ev) => {
     ev.stopPropagation();

@@ -22,6 +22,7 @@ import {
   renderDishModalContent,
   renderLegalDocument,
   triggerTactile,
+  updateDishCardButton,
 } from './ui.js';
 import { createSvgIcon } from './icons.js';
 
@@ -433,8 +434,8 @@ class ChefZhangApp {
       triggerTactile(this.refs.widgetCartBtn, 6);
     }
 
-    // Обновляем бейджи на карточках меню
-    this.renderMenu();
+    // Обновляем только кнопки карточек без пересоздания сетки (нулевая задержка при добавлении)
+    this.syncMenuCardBadges(snapshot);
 
     // Если открыт экран успешной заявки и корзина ещё не очищена
     if (this.state.lastOrder && snapshot.positionsCount > 0) {
@@ -444,6 +445,22 @@ class ChefZhangApp {
 
     // Обновляем список внутри шторки корзины
     this.renderCartDrawer(snapshot);
+  }
+
+  syncMenuCardBadges(snapshot) {
+    const qtyByDish = new Map();
+    snapshot.items.forEach((row) => {
+      qtyByDish.set(row.dish.id, (qtyByDish.get(row.dish.id) || 0) + row.qty);
+    });
+    const buttons = this.refs.menuGrid?.querySelectorAll('[data-quick-dish-id]');
+    if (!buttons) return;
+    buttons.forEach((btn) => {
+      const id = Number(btn.dataset.quickDishId);
+      const dish = MENU_BY_ID.get(id);
+      if (dish) {
+        updateDishCardButton(btn, dish, qtyByDish.get(id) || 0);
+      }
+    });
   }
 
   renderCartDrawer(snapshot) {
@@ -530,8 +547,7 @@ class ChefZhangApp {
     if (snapshot.items.length === 0) return;
 
     const now = Date.now();
-    if (this.lastSubmitAt && now - this.lastSubmitAt < 10000) {
-      this.showToast('Подождите 10 секунд перед повторной отправкой заявки');
+    if (this.lastSubmitAt && now - this.lastSubmitAt < 400) {
       return;
     }
 
@@ -590,7 +606,7 @@ class ChefZhangApp {
     clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => {
       toast.classList.remove('is-visible');
-    }, 2400);
+    }, 1200);
   }
 
   initStorageNotice() {
