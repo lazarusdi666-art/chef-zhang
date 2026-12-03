@@ -2426,7 +2426,24 @@ body.is-modal-open {
     padding-bottom: 8px;
   }
 
+  .menu-group__title-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .menu-group__stamp {
+    justify-self: start;
+  }
+
+  .menu-group__count {
+    justify-self: end;
+  }
+
   .menu-group__title {
+    grid-column: 1 / -1;
+    order: 3;
     font-size: 20px;
   }
 
