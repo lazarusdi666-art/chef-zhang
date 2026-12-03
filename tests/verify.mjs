@@ -16,7 +16,7 @@ globalThis.window = {
   },
 };
 
-const { CATEGORIES, MENU_ITEMS, MENU_BY_ID } = await import('../assets/js/data.js');
+const { CATEGORIES, MENU_ITEMS, MENU_BY_ID, MENU_SECTIONS } = await import('../assets/js/data.js');
 const { RESTAURANT_CONFIG } = await import('../assets/js/config.js');
 const {
   buildWhatsAppOrderUrl,
@@ -137,6 +137,17 @@ for (let i = 1; i <= 125; i++) {
   assert.ok(fs.existsSync(imgPath), `Отсутствует картинка блюда №${i}: ${dish.image}`);
   assert.ok(fs.statSync(imgPath).size > 1000, `Пустая картинка блюда №${i}`);
 }
+
+const sectionIdsSeen = new Set();
+for (const sec of MENU_SECTIONS) {
+  assert.ok(sec.title.length > 0 && sec.ids.length > 0, `Пустой раздел MENU_SECTIONS: ${sec.id}`);
+  for (const id of sec.ids) {
+    assert.ok(MENU_BY_ID.has(id), `Несуществующий id ${id} в разделе ${sec.id}`);
+    assert.equal(sectionIdsSeen.has(id), false, `Дубль id ${id} в MENU_SECTIONS`);
+    sectionIdsSeen.add(id);
+  }
+}
+assert.equal(sectionIdsSeen.size, 125, `MENU_SECTIONS должен покрывать все 125 блюд, найдено ${sectionIdsSeen.size}`);
 
 for (const id of [101, 102, 103, 104, 105, 106]) {
   const d = MENU_BY_ID.get(id);

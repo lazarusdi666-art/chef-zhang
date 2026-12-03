@@ -813,11 +813,66 @@ body.is-modal-open {
   color: var(--muted);
 }
 
-/* Сетка блюд */
+/* Сетка блюд и разделы списка */
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
   gap: 18px;
+}
+
+.menu-grid.is-grouped {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.menu-group__head {
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-gold-soft);
+}
+
+.menu-group__title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.menu-group__stamp {
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+  border: 1px solid rgba(248, 220, 147, 0.42);
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.menu-group__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--ivory);
+}
+
+.menu-group__count {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(229, 184, 92, 0.14);
+  border: 1px solid var(--border-gold-soft);
+  color: var(--gold-bright);
+}
+
+.menu-group__sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .dish-card {
@@ -830,7 +885,8 @@ body.is-modal-open {
   box-shadow: inset 0 0 0 1px rgba(248, 220, 147, 0.05);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.32s var(--spring), border-color 0.28s ease, box-shadow 0.32s ease;
+  touch-action: manipulation;
+  transition: transform 0.25s var(--spring), border-color 0.22s ease, box-shadow 0.25s ease;
 }
 
 .dish-card:hover {
@@ -1019,8 +1075,9 @@ body.is-modal-open {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
   white-space: nowrap;
-  transition: transform 0.22s var(--spring), background-color 0.2s ease;
+  transition: transform 0.18s var(--spring), background-color 0.16s ease;
 }
 
 .btn-quick-add:hover {
@@ -1324,6 +1381,7 @@ body.is-modal-open {
   width: min(860px, 100% - 24px);
   max-height: 90vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: var(--radius-lg);
   background: #15100F;
   border: 1px solid var(--border-gold);
@@ -1599,12 +1657,16 @@ body.is-modal-open {
   z-index: 80;
   display: flex;
   flex-direction: column;
+  visibility: hidden;
+  pointer-events: none;
   transform: translateX(104%);
-  transition: transform 0.36s var(--spring);
+  transition: transform 0.3s var(--spring), visibility 0.3s ease;
   box-shadow: -18px 0 60px rgba(0, 0, 0, 0.68);
 }
 
 .cart-drawer.is-open {
+  visibility: visible;
+  pointer-events: auto;
   transform: translateX(0);
 }
 
@@ -1637,6 +1699,7 @@ body.is-modal-open {
 .cart-drawer__body {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 16px 20px 28px;
 }
 
@@ -1971,6 +2034,7 @@ body.is-modal-open {
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+  pointer-events: none;
 }
 
 .concierge-menu {
@@ -1981,17 +2045,20 @@ body.is-modal-open {
   backdrop-filter: blur(20px);
   border: 1px solid var(--border-gold);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 8px;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(10px) scale(0.95);
-  transition: opacity 0.24s ease, transform 0.28s var(--spring);
+  transition: opacity 0.24s ease, transform 0.28s var(--spring), visibility 0.24s ease;
 }
 
 .concierge-menu.is-open {
+  display: flex;
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0) scale(1);
 }
@@ -2039,6 +2106,7 @@ body.is-modal-open {
   backdrop-filter: blur(18px);
   border: 1px solid var(--border-gold);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.68);
+  pointer-events: auto;
 }
 
 .dock-concierge-btn {
@@ -2340,15 +2408,30 @@ body.is-modal-open {
   }
 
   .menu-meta-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+    display: none;
   }
 
   /* Компактные горизонтальные карточки для удобного скролла на 9:16 */
   .menu-grid {
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+
+  .menu-grid.is-grouped {
+    gap: 26px;
+  }
+
+  .menu-group__head {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+
+  .menu-group__title {
+    font-size: 20px;
+  }
+
+  .menu-group__sub {
+    font-size: 12px;
   }
 
   .dish-card {
@@ -2501,12 +2584,18 @@ body.is-modal-open {
   .floating-widget {
     left: 12px;
     right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
+    bottom: max(10px, env(safe-area-inset-bottom));
     align-items: stretch;
+    pointer-events: none;
   }
 
   .concierge-menu {
+    display: none;
     width: 100%;
+  }
+
+  .concierge-menu.is-open {
+    display: flex;
   }
 
   .floating-dock {

@@ -3,7 +3,7 @@
  * Связывает каталог (125 блюд), фильтры, тактильный плавающий виджет,
  * корзину, модальные окна и отправку заявки в WhatsApp.
  */
-import { CATEGORIES, MENU_ITEMS, MENU_BY_ID } from './data.js';
+import { CATEGORIES, MENU_ITEMS, MENU_BY_ID, MENU_SECTIONS } from './data.js';
 import { RESTAURANT_CONFIG } from './config.js';
 import {
   el,
@@ -209,17 +209,58 @@ class ChefZhangApp {
 
     grid.replaceChildren();
     if (list.length === 0) {
+      grid.classList.remove('is-grouped');
       this.refs.emptyState?.classList.remove('is-hidden');
       return;
     }
     this.refs.emptyState?.classList.add('is-hidden');
 
-    // Ленивая подгрузка порциями: используем DocumentFragment для плавного 60fps рендера
+    const isGrouped =
+      this.state.category === 'all' &&
+      !this.state.filterTag &&
+      this.state.search.trim().length === 0;
+
+    grid.classList.toggle('is-grouped', isGrouped);
     const frag = document.createDocumentFragment();
-    list.forEach((dish) => {
-      const card = importCard(dish, qtyByDish.get(dish.id) || 0, this);
-      frag.appendChild(card);
-    });
+
+    if (isGrouped) {
+      MENU_SECTIONS.forEach((sec) => {
+        const sectionItems = sec.ids
+          .map((id) => MENU_BY_ID.get(id))
+          .filter(Boolean);
+        if (sectionItems.length === 0) return;
+
+        const subGrid = el('div', { className: 'menu-group__grid menu-grid' });
+        sectionItems.forEach((dish) => {
+          subGrid.appendChild(importCard(dish, qtyByDish.get(dish.id) || 0, this));
+        });
+
+        const groupNode = el(
+          'section',
+          { className: 'menu-group', dataset: { sectionId: sec.id } },
+          el(
+            'header',
+            { className: 'menu-group__head' },
+            el(
+              'div',
+              { className: 'menu-group__title-row' },
+              el('span', { className: 'menu-group__stamp', text: sec.zh }),
+              el('h2', { className: 'menu-group__title', text: sec.title }),
+              el('span', { className: 'menu-group__count', text: `${sectionItems.length}` })
+            ),
+            el('p', { className: 'menu-group__sub', text: sec.subtitle })
+          ),
+          subGrid
+        );
+
+        frag.appendChild(groupNode);
+      });
+    } else {
+      list.forEach((dish) => {
+        frag.appendChild(importCard(dish, qtyByDish.get(dish.id) || 0, this));
+      });
+    }
+
     grid.appendChild(frag);
   }
 
