@@ -321,7 +321,7 @@ export function renderDishModalContent(container, dish, onAddToCart, onClose) {
   const qtyDisplay = el('span', { className: 'stepper__value', text: `${qty}` });
   const unitSpan = el('span', {
     className: 'stepper__unit',
-    text: dish.isWeighted ? 'кг' : dish.unit === 'набор' ? 'наб.' : 'шт.',
+    text: dish.isWeighted ? 'кг' : dish.unit === 'набор' ? 'наб.' : dish.unit === 'порция' ? 'порц.' : 'шт.',
   });
   const submitBtn = el('button', { type: 'button', className: 'btn-primary btn-primary--full' });
 
@@ -463,7 +463,7 @@ export function renderLegalDocument(container, docType, onClose) {
     body.appendChild(el('h3', { text: '2. Порядок оформления заказа' }));
     body.appendChild(el('p', { text: `Заявка формируется на сайте и направляется администратору в WhatsApp (${phones[0].display}). Договор считается заключённым с момента подтверждения заказа администратором и согласования времени и стоимости доставки.` }));
     body.appendChild(el('h3', { text: '3. Особые условия по отдельным позициям' }));
-    body.appendChild(el('p', { text: '• Морской гребешок (№101–103) и устрицы (№104–106) реализуются при заказе от 2 штук одного вида.\n• Камчатский краб парной (№97) рассчитывается по фактическому весу (2 500 ₽ за 1 кг); итоговая сумма подтверждается после контрольного взвешивания перед отправкой.' }));
+    body.appendChild(el('p', { text: '• Позиции №59 «Свинина по-харбински» и №64 «Куриные шашлычки с хрящиками» подаются порциями по 10 штук.\n• Все блюда реализуются порциями согласно меню; цена и вес указаны за порцию. Итоговая стоимость и время доставки подтверждаются администратором.' }));
     body.appendChild(el('h3', { text: '4. Оплата и качество продукции' }));
     body.appendChild(el('p', { text: `Оплата производится при получении заказа либо по согласованным с администратором реквизитам. По вопросам качества и возврата обращайтесь по телефону ${phones[0].display} или на ${email}.` }));
   } else {

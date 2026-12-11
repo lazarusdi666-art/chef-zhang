@@ -119,12 +119,12 @@ if (securityOnly) {
   process.exit(0);
 }
 
-console.log('=== 2. Проверка каталога (125 блюд), файлов изображений и шрифтов ===');
+console.log('=== 2. Проверка каталога (151 блюдо), файлов изображений и шрифтов ===');
 
-assert.equal(MENU_ITEMS.length, 125, `Ожидалось 125 блюд, найдено ${MENU_ITEMS.length}`);
+assert.equal(MENU_ITEMS.length, 151, `Ожидалось 151 блюдо, найдено ${MENU_ITEMS.length}`);
 const validCatIds = new Set(CATEGORIES.map((c) => c.id));
 
-for (let i = 1; i <= 125; i++) {
+for (let i = 1; i <= 151; i++) {
   const dish = MENU_BY_ID.get(i);
   assert.ok(dish, `Пропущено блюдо №${i}`);
   assert.ok(dish.name.length >= 3, `Пустое название блюда №${i}`);
@@ -147,16 +147,16 @@ for (const sec of MENU_SECTIONS) {
     sectionIdsSeen.add(id);
   }
 }
-assert.equal(sectionIdsSeen.size, 125, `MENU_SECTIONS должен покрывать все 125 блюд, найдено ${sectionIdsSeen.size}`);
+assert.equal(sectionIdsSeen.size, 151, `MENU_SECTIONS должен покрывать все 151 блюдо, найдено ${sectionIdsSeen.size}`);
 
-for (const id of [101, 102, 103, 104, 105, 106]) {
-  const d = MENU_BY_ID.get(id);
-  assert.equal(d.minQty, 2, `У позиции №${id} должен быть минимальный заказ от 2 шт.`);
-  assert.equal(d.variants.length, 2, `У позиции №${id} должно быть 2 варианта размера`);
+// В меню декабря 2026 нет весовых позиций и правил «от 2 шт.» — все блюда продаются порциями.
+for (const item of MENU_ITEMS) {
+  assert.equal(item.minQty, 1, `У №${item.id} не должно быть минимального заказа > 1`);
+  assert.ok(!item.isWeighted, `У №${item.id} не должно быть весового режима`);
 }
-
-assert.equal(MENU_BY_ID.get(97).isWeighted, true, 'Позиция №97 должна быть весовой');
-assert.equal(MENU_BY_ID.get(97).price, 2500, 'Цена краба №97 должна быть 2500 ₽/кг');
+assert.equal(MENU_BY_ID.get(30).price, 880, 'Цена фирменного набора №30 должна быть 880 ₽');
+assert.equal(MENU_BY_ID.get(101).name, 'Шампиньоны с ломтиками мяса');
+assert.equal(MENU_BY_ID.get(144).name, 'Жареный рис с морепродуктами');
 
 for (const relAsset of [
   'assets/images/theme/hero-dragon-desktop.webp',
@@ -170,7 +170,7 @@ for (const relAsset of [
   assert.ok(fs.existsSync(path.join(ROOT, relAsset)), `Отсутствует ресурс: ${relAsset}`);
 }
 
-console.log('✔ Все 125 блюд, фото и локальные шрифты проверены.');
+console.log('✔ Все 151 блюдо, фото и локальные шрифты проверены.');
 
 console.log('=== 3. Проверка корзины, валидации телефона РФ, 152-ФЗ и WhatsApp-заявки ===');
 
@@ -187,7 +187,6 @@ assert.equal(sanitizeText('Иван\x00\n<test>'), 'Иван <test>');
 mockStore.set(
   'chef_zhang_cart_v1',
   JSON.stringify([
-    { dishId: 101, variantId: 'large', qty: 1 }, // ниже minQty=2 -> должно отфильтроваться
     { dishId: 999, qty: 1 }, // несуществующее блюдо -> должно отфильтроваться
     { dishId: 1, qty: 2 },
   ])
@@ -196,21 +195,21 @@ const store = new CartStore();
 assert.equal(store.getSnapshot().items.length, 1, 'Невалидные записи из localStorage должны фильтроваться');
 
 store.clear();
-store.addItem(101, null, 'large'); // minQty = 2 * 500 = 1000
+store.addItem(1, 2); // 2 * 380 = 760
 assert.equal(store.getSnapshot().items[0].qty, 2);
-assert.equal(store.getSnapshot().totalPrice, 1000);
+assert.equal(store.getSnapshot().totalPrice, 760);
 
-// При уменьшении ниже 2 шт. позиция #101 должна удаляться
-store.stepItem('101:large', -1);
+// При уменьшении до 0 позиция должна удаляться
+store.stepItem('1', -1);
+store.stepItem('1', -1);
 assert.equal(store.getSnapshot().items.length, 0);
 
-// Весовой краб #97 + Набор #122
-store.addItem(97, 1);
-store.stepItem('97', 1); // +0.5 кг = 1.5 кг * 2500 = 3750
-store.addItem(122, 1); // +1880 = 5630
+// Фирменный набор #30 (880) + Гобаожоу по-русски #32 (580) = 1460
+store.addItem(30, 1);
+store.addItem(32, 1);
 const snap = store.getSnapshot();
-assert.equal(snap.hasWeighted, true);
-assert.equal(snap.totalPrice, 5630);
+assert.equal(snap.hasWeighted, false);
+assert.equal(snap.totalPrice, 1460);
 
 // Валидация 152-ФЗ: без галочки не пускает
 const badOrder = validateOrderForm({
@@ -237,8 +236,8 @@ assert.equal(goodOrder.ok, true);
 const payload = createOrderPayload(snap, goodOrder.clean);
 assert.ok(payload.whatsappUrl.startsWith('https://wa.me/79143353888?text='));
 const decoded = decodeURIComponent(payload.whatsappUrl.split('text=')[1]);
-assert.ok(decoded.includes('Камчатский краб парной'));
-assert.ok(decoded.includes('Набор «Домашний»'));
+assert.ok(decoded.includes('Фирменный набор Гобаожоу'));
+assert.ok(decoded.includes('Гобаожоу по-русски'));
 assert.ok(decoded.includes('ул. Светланская, д. 15, кв. 4'));
 assert.ok(decoded.includes('+7 (914) 335-38-88'));
 assert.ok(decoded.includes('152-ФЗ'));
